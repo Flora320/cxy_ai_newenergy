@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>光伏电站运维智能报告系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">☀</span>
+            <span>光伏运维系统</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-link active" data-page="report">📊 报告生成</a></li>
+            <li><a href="#" class="nav-link" data-page="history">📋 报告列表</a></li>
+            <li><a href="#" class="nav-link" data-page="chat">💬 智能问答</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <!-- 报告生成页 -->
+        <div id="page-report" class="page active">
+            <h1>运维报告生成</h1>
+
+            <div class="form-card">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>电站选择</label>
+                        <select id="station-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>报告类型</label>
+                        <select id="report-type">
+                            <option value="日报">日报</option>
+                            <option value="周报">周报</option>
+                            <option value="月报">月报</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>开始日期</label>
+                        <input type="date" id="start-date">
+                    </div>
+                    <div class="form-group">
+                        <label>结束日期</label>
+                        <input type="date" id="end-date">
+                    </div>
+                    <div class="form-group btn-group">
+                        <button class="btn btn-primary" id="btn-generate">生成报告</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cards-row" id="device-cards">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-total">-</div>
+                    <div class="stat-label">设备总数</div>
+                </div>
+                <div class="stat-card stat-normal">
+                    <div class="stat-number" id="stat-normal">-</div>
+                    <div class="stat-label">正常运行</div>
+                </div>
+                <div class="stat-card stat-fault">
+                    <div class="stat-number" id="stat-fault">-</div>
+                    <div class="stat-label">故障设备</div>
+                </div>
+                <div class="stat-card stat-maintenance">
+                    <div class="stat-number" id="stat-maintenance">-</div>
+                    <div class="stat-label">维护中</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>设备状态列表</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>设备名称</th>
+                            <th>类型</th>
+                            <th>容量</th>
+                            <th>状态</th>
+                            <th>更新时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="device-table-body"></tbody>
+                </table>
+            </div>
+
+            <div class="panel">
+                <h2>发电量趋势（近30天）</h2>
+                <div class="chart-container">
+                    <canvas id="power-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- 生成的报告展示 -->
+            <div class="panel" id="report-result-panel" style="display:none">
+                <h2>生成的报告</h2>
+                <div id="report-content" class="report-content"></div>
+            </div>
+        </div>
+
+        <!-- 报告列表页 -->
+        <div id="page-history" class="page">
+            <h1>历史报告</h1>
+            <div class="filter-bar">
+                <select id="filter-station"></select>
+                <select id="filter-type">
+                    <option value="">全部类型</option>
+                    <option value="日报">日报</option>
+                    <option value="周报">周报</option>
+                    <option value="月报">月报</option>
+                </select>
+                <button class="btn btn-secondary" id="btn-filter">筛选</button>
+            </div>
+            <div id="report-list"></div>
+        </div>
+
+        <!-- 智能问答页 -->
+        <div id="page-chat" class="page">
+            <h1>智能问答</h1>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages"></div>
+                <div class="chat-input-area">
+                    <select id="chat-station">
+                        <option value="">选择电站（可选）</option>
+                    </select>
+                    <input type="text" id="chat-input" placeholder="输入您的问题...">
+                    <button class="btn btn-primary" id="btn-send">发送</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="loading-overlay" id="loading" style="display:none">
+        <div class="spinner"></div>
+        <p>AI 正在生成报告，请稍候...</p>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
